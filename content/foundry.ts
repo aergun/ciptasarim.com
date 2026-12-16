@@ -7,10 +7,13 @@
  *
  * The set of partners, their names and their URLs were supplied by the owner
  * on 2026-12-16 together with the logo image the assets in `public/foundry/`
- * were cropped from. The logos live in `public/foundry/*.png` (white-plate
- * crops, served through Vite's public-dir copy — no new build step, so the
- * Dockerfile COPY set is unaffected). Like VLSI Studio's, the partner names
- * are identifiers: they are never translated.
+ * were cropped from — except TSMC, whose owner-given URL resolved to
+ * https://www.tsmc.com/, whose official logo was fetched from the site's own
+ * `/themes/custom/bootstrap_sass/images/logo.png` that day (transparent PNG,
+ * dark-red wordmark over the wafer map). The logos live in
+ * `public/foundry/*.png` (white-plate crops, served through Vite's public-dir
+ * copy — no new build step, so the Dockerfile COPY set is unaffected). Like
+ * VLSI Studio's, the partner names are identifiers: they are never translated.
  *
  * What this section does NOT claim: no PDK name is attached to any core here,
  * no shuttle/node commitment is stated, and no partner relationship is
@@ -44,6 +47,12 @@ export const foundryPartners: FoundryPartner[] = [
     url: 'https://tinytapeout.com/',
     logo: '/foundry/tinytapeout.png',
     alt: { tr: 'TinyTapeout logosu', en: 'TinyTapeout logo' },
+  },
+  {
+    name: 'TSMC',
+    url: 'https://www.tsmc.com/',
+    logo: '/foundry/tsmc.png',
+    alt: { tr: 'TSMC logosu', en: 'TSMC logo' },
   },
   {
     name: 'ChipFoundry',

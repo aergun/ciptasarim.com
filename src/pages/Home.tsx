@@ -300,7 +300,7 @@ export function Home() {
             <Eyebrow>{home.foundryEyebrow}</Eyebrow>
             <Heading className="mt-4">{home.foundryTitle}</Heading>
             <Prose className="mt-6">{home.foundryBody}</Prose>
-            <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-3">
+            <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {foundryPartners.map((partner) => (
                 <a
                   key={partner.name}
