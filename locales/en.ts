@@ -126,6 +126,10 @@ export const en: Mirror<TrShape> = {
     processTitle: 'Process node table',
     processBody:
       'A broad range of nodes. Cells that are not characterised are not left blank — they are listed with the reason.',
+    foundryEyebrow: 'Partners',
+    foundryTitle: 'Foundry partners',
+    foundryBody:
+      'The foundry programmes the catalogue’s cores target. Process, PDK and shuttle details stay current on each partner’s own site.',
     faqTitle: 'Frequently asked questions',
 
     /* ---- Architecture: the spec-to-delivery flow diagram. --------------*/

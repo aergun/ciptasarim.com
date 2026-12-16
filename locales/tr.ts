@@ -138,6 +138,10 @@ export const tr = {
     processTitle: 'Teknoloji düğümü tablosu',
     processBody:
       'Geniş bir düğüm aralığı. Karakterize edilmemiş hücreler boş bırakılmaz, nedenleriyle birlikte listelenir.',
+    foundryEyebrow: 'Ortaklar',
+    foundryTitle: 'Dökümhane ortakları',
+    foundryBody:
+      'Katalogdaki çekirdeklerin hedeflediği dökümhane programları. Süreç, PDK ve shuttle ayrıntıları her ortağın kendi sayfasında güncel kalır.',
     faqTitle: 'Sıkça sorulan sorular',
 
     /* ---- Architecture: the spec-to-delivery flow diagram. --------------*/

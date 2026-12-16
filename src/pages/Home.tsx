@@ -20,6 +20,7 @@ import { WaferScene } from '../components/WaferScene.tsx'
 import { McpTeaser } from './McpPage.tsx'
 import { Container, Eyebrow, Heading, Prose, Section, InvertedSection, Stat, ButtonLink } from '../components/ui.tsx'
 import { vlsiStudio } from '../../content/vlsi-studio.ts'
+import { foundryPartners } from '../../content/foundry.ts'
 import { FigureBadge, figureColor, figureValue, FigureGap, BASIS_FIGURES } from '../components/figure.tsx'
 import { CoreImage } from '../components/CoreImage.tsx'
 import { cores } from '../../content/cores.ts'
@@ -287,6 +288,51 @@ export function Home() {
               </div>
             ))}
           </dl>
+        </Container>
+      </Section>
+
+      {/* Foundry partners — the delivery path's ecosystem, each partner a
+          plain outward link with its own logo plate. The names are
+          identifiers, never translated (content/foundry.ts). */}
+      <Section id="ortaklar" className="scroll-mt-16">
+        <Container>
+          <Reveal>
+            <Eyebrow>{home.foundryEyebrow}</Eyebrow>
+            <Heading className="mt-4">{home.foundryTitle}</Heading>
+            <Prose className="mt-6">{home.foundryBody}</Prose>
+            <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-3">
+              {foundryPartners.map((partner) => (
+                <a
+                  key={partner.name}
+                  href={partner.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col bg-paper transition-colors hover:bg-stage"
+                >
+                  <div className="flex h-28 items-center justify-center bg-white p-6">
+                    <img
+                      src={partner.logo}
+                      alt={t(partner.alt)}
+                      className="max-h-full w-auto object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex flex-1 items-center justify-between gap-4 p-5">
+                    <div>
+                      <p className="font-mono text-[14px] font-semibold tracking-wide text-ink">{partner.name}</p>
+                      <p className="mt-1 text-[12px] text-mist">{new URL(partner.url).hostname}</p>
+                    </div>
+                    <span
+                      aria-hidden
+                      className="text-[14px] text-gold transition-transform duration-200 group-hover:translate-x-0.5"
+                    >
+                      ↗
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </Reveal>
         </Container>
       </Section>
 
