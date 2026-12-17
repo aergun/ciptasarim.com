@@ -18,7 +18,7 @@ import { Architecture } from '../components/Architecture.tsx'
 import { Demos } from '../components/Demos.tsx'
 import { WaferScene } from '../components/WaferScene.tsx'
 import { McpTeaser } from './McpPage.tsx'
-import { Container, Eyebrow, Heading, Prose, Section, InvertedSection, Stat, ButtonLink } from '../components/ui.tsx'
+import { Container, Eyebrow, Heading, Prose, Section, InvertedSection, Stat, ButtonLink, ExternalButtonLink } from '../components/ui.tsx'
 import { vlsiStudio } from '../../content/vlsi-studio.ts'
 import { foundryPartners } from '../../content/foundry.ts'
 import { FigureBadge, figureColor, figureValue, FigureGap, BASIS_FIGURES } from '../components/figure.tsx'
@@ -81,6 +81,35 @@ export function Home() {
       {/* The EDA_MCP teaser — the addendum's centerpiece claim, stated as its
           proof points and linked to the dedicated page; the catalogue follows. */}
       <McpTeaser />
+
+      {/* Independent benchmark — one outward strip beside the agent story
+          above (2026-12-17 owner request): a third-party leaderboard ranking
+          AI agents on analog/mixed-signal design tasks. Plain external <a>
+          with noreferrer; the board's live scores are deliberately NOT
+          imported — the strip names and describes it, it never quotes a
+          moving table this site cannot vouch for. The board name is an
+          identifier and stays untranslated (same rule as VLSI Studio). */}
+      <Section id="kiyas" className="pt-0 scroll-mt-16">
+        <Container>
+          <Reveal>
+            <div className="flex flex-col gap-6 border border-line bg-paper p-6 md:flex-row md:items-center md:justify-between md:gap-8">
+              <div className="max-w-[34rem]">
+                <Eyebrow>{home.benchEyebrow}</Eyebrow>
+                <p className="mt-3 font-mono text-[15px] font-semibold tracking-wide text-ink">
+                  Analog Design Bench
+                </p>
+                <Prose className="mt-2 text-[14px]">{home.benchBody}</Prose>
+                <p className="mt-2 font-mono text-[12px] text-mist">analog-design-bench.tokenzhang.com</p>
+              </div>
+              <div className="shrink-0 md:self-center">
+                <ExternalButtonLink href="https://analog-design-bench.tokenzhang.com/" variant="secondary">
+                  {home.benchVisit}
+                </ExternalButtonLink>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
 
       {/* VLSI Studio — the one external tool, spotlighted beside the agent
           story. The capability list is the tool's own jargon as identifiers;

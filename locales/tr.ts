@@ -142,6 +142,13 @@ export const tr = {
     foundryTitle: 'Dökümhane ortakları',
     foundryBody:
       'Katalogdaki çekirdeklerin hedeflediği dökümhane programları. Süreç, PDK ve shuttle ayrıntıları her ortağın kendi sayfasında güncel kalır.',
+    /* ---- Independent benchmark strip (third-party). The leaderboard's live
+       scores are deliberately never quoted here: they move and this site
+       cannot vouch for them; the strip describes the benchmark, nothing more. */
+    benchEyebrow: 'Bağımsız kıyaslama',
+    benchBody:
+      'Analog Design Bench, yapay zekâ ajanlarını saatler süren analog ve karma-sinyal devre tasarımı görevlerinde Pass@1 üzerinden sıralayan bağımsız bir tablodur. Skorlar tablonun kendi koşullarında ölçülür; bu kataloğun hiçbir değeriyle karıştırılmamalıdır.',
+    benchVisit: 'Tabloyu aç',
     faqTitle: 'Sıkça sorulan sorular',
 
     /* ---- Architecture: the spec-to-delivery flow diagram. --------------*/

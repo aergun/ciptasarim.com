@@ -130,6 +130,11 @@ export const en: Mirror<TrShape> = {
     foundryTitle: 'Foundry partners',
     foundryBody:
       'The foundry programmes the catalogue’s cores target. Process, PDK and shuttle details stay current on each partner’s own site.',
+    /* ---- Independent benchmark strip (third-party). Sourced verbatim from `tr.ts`. */
+    benchEyebrow: 'Independent benchmark',
+    benchBody:
+      'Analog Design Bench is an independent leaderboard ranking AI agents on hours-long analog and mixed-signal circuit-design tasks by Pass@1. The scores are measured on the board’s own terms and must not be mixed with any figure in this catalogue.',
+    benchVisit: 'Open the leaderboard',
     faqTitle: 'Frequently asked questions',
 
     /* ---- Architecture: the spec-to-delivery flow diagram. --------------*/
