@@ -40,18 +40,18 @@ export const faqs: readonly Faq[] = [
       en: 'What actually differs between the licence tiers?',
     },
     answer: {
-      tr: 'Üç kademe vardır: değerlendirme, üretim ve çoklu kullanım. Değerlendirme lisansı çekirdeği bir tasarım çalışmasında değerlendirmenizi sağlar; dökülan (tapeout) hakkı vermez. Üretim lisansı tek bir dökulanı ve bundan kaynaklanan tüm üretimi kapsar. Çoklu kullanım, dökulan sayısı sınırsız olarak birkaç projede aynı çekirdeği kullanmanızı sağlar. Eşzamanlı kullanıcı sayısı ve teslim kapsamı tiers sayfasında tablo halinde yazılıdır.',
+      tr: 'Üç kademe vardır: değerlendirme, üretim ve çoklu kullanım. Değerlendirme lisansı çekirdeği bir tasarım çalışmasında değerlendirmenizi sağlar; döküm (tapeout) hakkı vermez. Üretim lisansı tek bir dökümü ve bundan kaynaklanan tüm üretimi kapsar. Çoklu kullanım, döküm sayısı sınırsız olarak birkaç projede aynı çekirdeği kullanmanızı sağlar. Eşzamanlı kullanıcı sayısı ve teslim kapsamı tiers sayfasında tablo halinde yazılıdır.',
       en: 'There are three: evaluation, production and multi-use. The evaluation licence lets you assess a core in a design study but grants no tapeout right. The production licence covers a single tapeout and all manufacturing that follows from it. Multi-use covers several projects with unlimited tapeouts. Concurrent seats and delivery scope are tabulated on the licences page.',
     },
   },
   {
     category: 'licenses',
     question: {
-      tr: 'Dökulan (tapeout) hakkı tam olarak neyi kapsıyor?',
+      tr: 'Döküm (tapeout) hakkı tam olarak neyi kapsıyor?',
       en: 'What exactly does the tapeout right cover?',
     },
     answer: {
-      tr: 'Üretim lisansındaki dökulan hakkı, çekirdeğinizi bir kez silikona basmanızı ve bu silikondan sınırsız sayıda birim üretmenizi sağlar. Tasarımı başka bir PDK’ya veya başka bir şirkete nakletmeniz; ya da çekirdeği bir türev tasarımda tekrar dökulmanız, çoklu kullanım lisansının kapsamına girer.',
+      tr: 'Üretim lisansındaki döküm hakkı, çekirdeğinizi bir kez silikona basmanızı ve bu silikondan sınırsız sayıda birim üretmenizi sağlar. Tasarımı başka bir PDK’ya veya başka bir şirkete nakletmeniz; ya da aynı çekirdeği bir türev tasarımda yeniden dökmeniz, çoklu kullanım lisansının kapsamına girer.',
       en: 'The production licence’s tapeout right covers one journey to silicon and unlimited manufacturing of what that silicon yields. Re-porting the design to another PDK, moving it to another company, or taping out the same core in a derivative project all fall under the multi-use licence.',
     },
   },
@@ -191,7 +191,7 @@ export const faqs: readonly Faq[] = [
       en: 'Do you build a core to my specification?',
     },
     answer: {
-      tr: 'Evet. Kataloğun kapsamadaki bir işlev, tek bir dökulan için özel bir çalışma olarak alınır; kapsam, zamanlama, doğrulama derinliği ve teslim paketi görüşme sırasında belirlenir. İletişim formunda "Özel çekirdek" talebiyle yazın; bir teknoloji ön görüşmesi gerektiği sürece ücretsizdir.',
+      tr: 'Evet. Kataloğun kapsamadaki bir işlev, tek bir döküm için özel bir çalışma olarak alınır; kapsam, zamanlama, doğrulama derinliği ve teslim paketi görüşme sırasında belirlenir. İletişim formunda "Özel çekirdek" talebiyle yazın; bir teknoloji ön görüşmesi gerektiği sürece ücretsizdir.',
       en: 'Yes. A function outside the catalogue’s coverage can be commissioned as a bespoke exercise for a single tapeout; scope, timing, verification depth and the delivery bundle are agreed in conversation. Use the "custom core" enquiry on the contact form; the initial technical conversation is free of charge.',
     },
   },

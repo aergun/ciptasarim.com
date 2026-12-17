@@ -24,6 +24,9 @@ export const en: Mirror<TrShape> = {
     tagline: 'Characterised semiconductor IP cores',
     description:
       'RTL, standard-cell macros, analog and mixed-signal solutions, and verification collateral. Licensing, delivery bundles and engineering calculators.',
+    /* Mirrors tr.ts — head-module titles for the routes without page copy. */
+    notFoundTitle: 'Page not found',
+    accountTitle: 'My account',
   },
 
   /* ----------------------------------------------------------------- nav */
@@ -126,10 +129,11 @@ export const en: Mirror<TrShape> = {
     processTitle: 'Process node table',
     processBody:
       'A broad range of nodes. Cells that are not characterised are not left blank — they are listed with the reason.',
-    foundryEyebrow: 'Partners',
-    foundryTitle: 'Foundry partners',
+    /* Mirrors tr.ts — programmes, not agreements. */
+    foundryEyebrow: 'Ecosystem',
+    foundryTitle: 'Target foundry programmes',
     foundryBody:
-      'The foundry programmes the catalogue’s cores target. Process, PDK and shuttle details stay current on each partner’s own site.',
+      'The foundry programmes the catalogue’s cores target. Each programme keeps its process, PDK and shuttle details current on its own site.',
     /* ---- Independent benchmark strip (third-party). Sourced verbatim from `tr.ts`. */
     benchEyebrow: 'Independent benchmark',
     benchBody:
@@ -141,7 +145,7 @@ export const en: Mirror<TrShape> = {
     archEyebrow: 'Architecture',
     archTitle: 'Spec to delivery',
     archBody:
-      'The site’s flow travels one line: your spec lands on a core in the catalogue, the calculators and the characterisation record check every figure against its basis, and the quote and delivery package close the chain. A broken line is the absence of a measurement that has not settled yet — it is left empty with its reason written, never filled with a guess.',
+      'The site’s flow travels one line: your spec lands on a core in the catalogue, the calculators and the characterisation record check every figure against its basis, and the quote and delivery package close the chain. A broken line is the absence of a measurement that has not settled yet — it renders its reason, and is never filled with a guess.',
     archNodes: {
       you: { label: 'You', caption: 'Your spec and inputs' },
       catalogue: { label: 'The catalogue', caption: 'Cores with basis badges' },
@@ -192,7 +196,7 @@ export const en: Mirror<TrShape> = {
       },
       gap: {
         title: 'A gap is not a guess',
-        body: 'An uncharacterised value is never invented; the cell is left empty and the reason is written in both languages. Never 0, never a dash, never a blank field.',
+        body: 'An uncharacterised value is never invented and is never rendered as a blank; the cell writes its reason instead, in both languages. Never 0, never a dash.',
       },
       pdk: {
         title: 'PDKs stay null until confirmed',
@@ -330,9 +334,9 @@ export const en: Mirror<TrShape> = {
     intro:
       'On this site a price is a written commercial decision, not a number anyone derived. That is why no core carries a pre-written price: the price is fixed at quote time, against the foundry and PDK revision, and the delivery bundle.',
     tableNote:
-      'The core price table (the authored prices) has not been filled in yet. Until it is, every core is on quote, at every tier and bundle — not zero, on quote.',
+      'The core price table is not published yet. Until it is, every core is on quote, at every tier and bundle — not zero, on quote.',
     multiplierNote:
-      'The tier multipliers are defined: evaluation ×0.08, production ×1, multi-use ×2.6. They apply the moment an authored price is entered.',
+      'The tier multipliers are defined: evaluation ×0.08, production ×1, multi-use ×2.6. The multipliers apply to the table when it is published.',
     core: 'Core',
   },
 
@@ -426,6 +430,9 @@ export const en: Mirror<TrShape> = {
   contact: {
     title: 'Contact',
     subtitle: 'Technical questions, licensing and quote requests.',
+    /* Mirrors tr.ts — the /teklif route's own heading and lede. */
+    quoteTitle: 'Request a quote',
+    quoteSubtitle: 'Name the core, the process node and the delivery bundle; we will reply with a worked quote.',
     intro:
       'Please use the form for licensing and delivery enquiries. The email address is a forwarding address only and receives no automatic reply.',
     requestType: 'Enquiry type',
@@ -547,7 +554,9 @@ export const en: Mirror<TrShape> = {
     privacy: 'Privacy',
     terms: 'Terms',
     licenceTerms: 'Licence terms',
-    ipNotice: 'Intellectual property',
+    /** Mirrors tr.ts — was the two-word 'Intellectual property', which read
+        as an internal note, not a description. */
+    tagline: 'Semiconductor IP cores and EDA automation',
     contactEmail: 'Email',
     madeIn: 'Designed in Türkiye',
   },

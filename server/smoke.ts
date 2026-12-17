@@ -241,6 +241,18 @@ async function main(): Promise<void> {
       check('the home page ships the Organization node', homePage.body.includes('"@type":"Organization"'))
       check('the home page x-defaults to the Turkish root', homePage.body.includes('hreflang="x-default" href="https://ciptasarim.com/"'))
 
+      /* Static pages title themselves from their own header copy, and an
+         unknown path answers HTTP 404 while still serving the shell — the
+         SPA fallback's contract since the per-route status went in. */
+      const pricingPage = await call(base, {}, 'GET', '/fiyatlandirma')
+      check('a static page carries its own title, not the site default', pricingPage.body.includes('<title>Fiyatlandırma — Çip Tasarım'))
+      check('a static page carries the page’s description', pricingPage.body.includes('og:description" content="Kademe ve teslim paketi yapısı'))
+      const unknownPath = await call(base, {}, 'GET', '/olmayan-bir-yol')
+      check('a path the router does not serve answers 404', unknownPath.status === 404, `status=${unknownPath.status}`)
+      check('the 404 answer is still the styled shell the router renders', unknownPath.status === 404 && unknownPath.body.includes('<html'))
+      const enUnknown = await call(base, {}, 'GET', '/en/olmayan-bir-yol')
+      check('an unknown /en path answers 404 too', enUnknown.status === 404, `status=${enUnknown.status}`)
+
       /* The /mcp page: prerendered content (no JS), dedicated card and meta,
          SoftwareSourceCode JSON-LD. These read the page as a crawler does. */
       const mcpPage = await call(base, {}, 'GET', '/mcp')

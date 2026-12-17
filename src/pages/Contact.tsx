@@ -99,7 +99,14 @@ export function Contact({ quote = false }: { quote?: boolean }) {
     <article>
       <Section className="pb-0 pt-14">
         <Container width="narrow">
-          <PageHeader eyebrow={strings.nav.contact} title={contact.title} lede={contact.subtitle} />
+          {/* The quote route gets its own heading and lede (item 1.7 of the
+              2026-12-17 checklist); the structured quote fields are a
+              pending task — the shared form below is unchanged. */}
+          <PageHeader
+            eyebrow={strings.nav.contact}
+            title={quote ? contact.quoteTitle : contact.title}
+            lede={quote ? contact.quoteSubtitle : contact.subtitle}
+          />
           <Prose className="mt-8">{contact.intro}</Prose>
         </Container>
       </Section>

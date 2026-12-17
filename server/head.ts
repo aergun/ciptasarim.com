@@ -27,38 +27,23 @@
  * would be a fabricated number attached to a machine-readable object.
  */
 
-import { articleBySlug } from '../content/articles.ts'
-import { coreFor } from '../content/cores.ts'
 import { mcpUpstream } from '../content/mcp.ts'
 import { site } from '../content/site.ts'
 import { vlsiStudio } from '../content/vlsi-studio.ts'
 import { localeBundle } from '../locales/index.ts'
+import { absoluteUrl, headMeta, localeFromPathname, pagePath, type PageHead } from '../shared/page-meta.ts'
 import type { Locale } from '../shared/i18n.ts'
 
-/** `tr` unless the pathname is `/en` or starts with `/en/` — the router's own rule. */
-export function localeFromPathname(pathname: string): Locale {
-  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'tr'
-}
-
-/** The pathname with the locale prefix stripped: `/en/cekirdekler` → `/cekirdekler`. */
-export function pagePath(pathname: string): string {
-  const locale = localeFromPathname(pathname)
-  let p = locale === 'en' ? pathname.slice('/en'.length) : pathname
-  if (!p.startsWith('/')) p = '/' + p
-  return p
-}
-
-/** The page's locale-prefixed absolute URL — what a canonical is allowed to claim. */
-function absoluteUrl(pathname: string): string {
-  const locale = localeFromPathname(pathname)
-  const p = pagePath(pathname)
-  const withPrefix = locale === 'en' ? (/^\/$/.test(p) ? '/en/' : '/en' + p) : p
-  return site.url + withPrefix
-}
-
 /**
- * One page's title, description and OG type, plus the node JSON-LD appends to the
- * graph. `null` for the slug lookups means "some other route" and the caller falls
+ * One page's meta, plus the node JSON-LD appends to the graph.
+ *
+ * The title and description come from the SHARED per-route table
+ * (`shared/page-meta.ts`) — the same mapping the client's shell applies after
+ * hydration, so a page's title cannot change between the served HTML and the
+ * mounted document. This function exists for what the client does NOT know:
+ * Open Graph type and the JSON-LD nodes.
+ *
+ * `null` for the slug lookups means "some other route" and the caller falls
  * back to site defaults — a deep link to a slug that was removed still gets a
  * correct (if generic) head rather than a broken shell.
  */
@@ -67,19 +52,20 @@ function pageMeta(
   locale: Locale,
 ): { title: string; description: string; ogType: 'website' | 'article'; jsonLd: Array<Record<string, unknown>> } {
   const strings = localeBundle(locale)
-  const p = pagePath(pathname)
+  const head: PageHead = headMeta(pathname, locale)
+  const ogType: 'website' | 'article' = head.kind === 'mcp' || head.kind === 'article' ? 'article' : 'website'
 
   // The /mcp page: dedicated meta, SoftwareSourceCode + TechArticle JSON-LD,
   // and its own og card. The upstream project (vs34/EDA_MCP, MIT) is credited
   // on the page and in the structured data's authorship note — schema.org's
   // SoftwareSourceCode `author` would be the upstream maintainer, so the site
   // stays out of that field and links instead.
-  if (p === '/mcp') {
-    const s = localeBundle(locale).mcp
+  if (head.kind === 'mcp') {
+    const s = strings.mcp
     return {
-      title: `${s.metaTitle} — ${strings.meta.siteName}`,
-      description: s.metaDescription,
-      ogType: 'article',
+      title: head.title,
+      description: head.description,
+      ogType,
       jsonLd: [
         {
           '@type': 'SoftwareSourceCode',
@@ -101,18 +87,16 @@ function pageMeta(
     }
   }
 
-  // A slug whose record was removed falls through to the site defaults below:
-  // `coreFor` returns null and every deep link still gets a correct head.
   // The one external, non-calculator entry under /hesaplayicilar. Meta comes
   // from the tool record; the WebApplication node stays factual — name and the
   // version observed on the tool's own page. No `url`: the app's origin is
   // engineering (the frame's src), not published metadata. No author, no
   // ratings, no offers: those would be claims this repo cannot source.
-  if (p === '/hesaplayicilar/vlsi-studio') {
+  if (head.kind === 'vlsi-studio') {
     return {
-      title: `${vlsiStudio.meta.title[locale]} — ${strings.meta.siteName}`,
-      description: vlsiStudio.meta.description[locale],
-      ogType: 'website',
+      title: head.title,
+      description: head.description,
+      ogType,
       jsonLd: [
         {
           '@type': 'WebApplication',
@@ -125,57 +109,48 @@ function pageMeta(
     }
   }
 
-  const core = p.match(/^\/cekirdekler\/([^/]+)$/)
-  if (core) {
-    const record = coreFor(decodeURIComponent(core[1] ?? ''))
-    if (record) {
-      return {
-        title: `${record.name} — ${strings.meta.siteName}`,
-        description: record.summary[locale],
-        ogType: 'website',
-        jsonLd: [
-          {
-            '@type': 'Product',
-            name: record.name,
-            description: record.summary[locale],
-            category: record.family,
-            manufacturer: { '@type': 'Organization', name: site.name },
-            brand: { '@type': 'Organization', name: site.name },
-          },
-        ],
-      }
+  // A slug whose record was removed falls through to the site defaults below:
+  // coreFor returns null and every deep link still gets a correct head.
+  if (head.kind === 'core' && head.core) {
+    return {
+      title: head.title,
+      description: head.description,
+      ogType,
+      jsonLd: [
+        {
+          '@type': 'Product',
+          name: head.core.name,
+          description: head.description,
+          category: head.core.family,
+          manufacturer: { '@type': 'Organization', name: site.name },
+          brand: { '@type': 'Organization', name: site.name },
+        },
+      ],
     }
   }
 
-  const article = p.match(/^\/yazilar\/([^/]+)$/)
-  if (article) {
-    const record = articleBySlug(decodeURIComponent(article[1] ?? ''))
-    if (record) {
-      return {
-        title: `${record.title[locale]} — ${strings.meta.siteName}`,
-        description: record.standfirst[locale],
-        ogType: 'article',
-        jsonLd: [
-          {
-            '@type': 'Article',
-            headline: record.title[locale],
-            description: record.standfirst[locale],
-            datePublished: record.date,
-            inLanguage: locale,
-            author: { '@type': 'Organization', name: site.name },
-            publisher: { '@type': 'Organization', name: site.name },
-          },
-        ],
-      }
+  if (head.kind === 'article' && head.article) {
+    return {
+      title: head.title,
+      description: head.description,
+      ogType,
+      jsonLd: [
+        {
+          '@type': 'Article',
+          headline: head.article.title[locale],
+          description: head.article.standfirst[locale],
+          datePublished: head.article.date,
+          inLanguage: locale,
+          author: { '@type': 'Organization', name: site.name },
+          publisher: { '@type': 'Organization', name: site.name },
+        },
+      ],
     }
   }
 
-  return {
-    title: `${strings.meta.siteName} — ${strings.meta.tagline}`,
-    description: strings.meta.description,
-    ogType: 'website',
-    jsonLd: [],
-  }
+  // The 'home' and 'site' kinds (and the not-found kind, which still serves
+  // the shell with a 404 status): site-default meta, no JSON-LD nodes.
+  return { title: head.title, description: head.description, ogType, jsonLd: [] }
 }
 
 function escapeAttr(value: string): string {

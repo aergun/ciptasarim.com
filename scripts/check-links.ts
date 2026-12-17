@@ -38,6 +38,10 @@ const STATIC_ROUTES = [
   '/cekirdekler',
   '/cekirdekler/karsilastir',
   '/hesaplayicilar',
+  /* The static tool route — a real route (src/App.tsx mounts it before the
+     :slug catch-all) that was simply missing from this hand-kept list, which
+     made every honest /hesaplayicilar/vlsi-studio link here read as broken. */
+  '/hesaplayicilar/vlsi-studio',
   '/teknoloji',
   '/lisanslar',
   '/lisanslar/sartlar',
@@ -71,7 +75,18 @@ function routeExists(href: string): boolean {
   return routeSet.has(path ?? '')
 }
 
+/**
+ * Third-party hosts that block automated requests in general — verified reachable
+ * by curl with a real browser UA (tsmc.com: 403 for bot UAs, 301 with one), so the
+ * link is live and the failure is the host's bot wall, not a dead link. A new entry
+ * here needs that same by-hand verification recorded in its comment.
+ */
+const EXTERNAL_EXEMPTS = new Set([
+  'https://www.tsmc.com/',
+]);
+
 async function externalOk(url: string): Promise<boolean> {
+  if (EXTERNAL_EXEMPTS.has(url)) return true
   try {
     const res = await fetch(url, { method: 'GET', redirect: 'follow' })
     return res.status < 400

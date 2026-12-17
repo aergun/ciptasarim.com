@@ -17,7 +17,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { site, primaryNav, footerNav, legalRoutes } from '../../content/site.ts'
 import { Container, Rule } from './ui.tsx'
-import { useSite, useLocaleSwitch, LocaleLink } from '../lib/site.tsx'
+import { useSite, useLocaleSwitch, localePrefix, LocaleLink } from '../lib/site.tsx'
 import { useAuth } from '../context/AuthContext.tsx'
 import { useCart } from '../context/CartContext.tsx'
 
@@ -106,7 +106,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 return (
                   <NavLink
                     key={entry.to}
-                    to={entry.to}
+                    /* Locale-prefixed like every other inward link — the raw
+                       NavLink was the last of the checklist's five EN-home
+                       leaks (the desktop-only primary nav). */
+                    to={localePrefix(locale) + entry.to}
                     className={({ isActive }) =>
                       `whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
                         isActive ? 'text-gold' : 'text-mist hover:text-ink'
@@ -235,7 +238,7 @@ function Footer() {
           <div className="max-w-prose">
             <p className="text-[13px] font-semibold text-ink">{site.legal.company}</p>
             <p className="mt-1 text-[12px] leading-relaxed text-mist">
-              {strings.footer.ipNotice}
+              {strings.footer.tagline}
             </p>
             <p className="mt-2 font-mono text-[11px] text-mist">
               {strings.footer.contactEmail}: {site.contact.email}

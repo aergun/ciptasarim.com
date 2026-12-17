@@ -58,6 +58,7 @@ import { postEnquiry } from './routes/enquiries.ts'
 import { libraryRouter } from './routes/library.ts'
 import { ordersRouter } from './routes/orders.ts'
 import { renderHead } from './head.ts'
+import { isSpaPath } from '../shared/page-meta.ts'
 import { robotsTxt, sitemapXml } from './sitemap.ts'
 
 export function createApp(): Express {
@@ -281,11 +282,14 @@ export function createApp(): Express {
    * keep requesting asset URLs that no longer exist. The shell must be revalidated;
    * the assets must not be.
    *
-   * In development `dist/` does not exist — Vite serves the client from its own dev
-   * server on 5173 and proxies `/api` here — so the fallback is skipped rather than
-   * 404ing. That is why `npm run dev` works before the first `npm run build`.
-   */
-  /*
+   * The status: a path the client router actually serves (`isSpaPath` — the
+   * shared route table in `shared/page-meta.ts`) answers 200; any other GET
+   * answers the SAME shell with HTTP **404**, so the styled NotFound page still
+   * renders in the browser (the router matches `*`) while a crawler records the
+   * correct status. This is what "a 200 on an SPA path proves nothing" fixed:
+   * the site used to answer 200 for every unknown path, which told Google every
+   * mistyped URL was a real page.
+   *
    * In development `dist/` does not exist — Vite serves the client from its own dev
    * server on 5173 and proxies `/api` here — so the fallback is skipped rather than
    * 404ing. That is why `npm run dev` works before the first `npm run build`.
@@ -301,6 +305,7 @@ export function createApp(): Express {
       next()
       return
     }
+    const known = isSpaPath(req.path)
     const html = readFile(indexHtml, 'utf8')
     /*
      * The stylesheet is the only render-blocking request left, so the fallback
@@ -314,6 +319,7 @@ export function createApp(): Express {
     const css = cssMatch ? await readFile(join(distDir, decodeURIComponent(cssMatch[1] ?? '')), 'utf8') : null
     res.setHeader('Cache-Control', 'no-cache')
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.status(known ? 200 : 404)
     res.send(renderHead(req.path, built, css))
   })
 

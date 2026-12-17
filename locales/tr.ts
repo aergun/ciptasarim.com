@@ -29,6 +29,11 @@ export const tr = {
     tagline: 'Doğrulamalı yarı iletken IP çekirdekleri',
     description:
       'RTL, standart hücre makroları, analog ve karma sinyal çözümleri ile doğrulama kolateralı. Lisanslama, teslim paketleri ve mühendislik hesaplayıcıları.',
+    /* Head-module titles for the two routes without page copy of their own.
+       `shared/page-meta.ts` reads these; see the not-found page and the
+       account routes. */
+    notFoundTitle: 'Sayfa bulunamadı',
+    accountTitle: 'Hesabım',
   },
 
   /* ----------------------------------------------------------------- nav */
@@ -138,10 +143,13 @@ export const tr = {
     processTitle: 'Teknoloji düğümü tablosu',
     processBody:
       'Geniş bir düğüm aralığı. Karakterize edilmemiş hücreler boş bırakılmaz, nedenleriyle birlikte listelenir.',
-    foundryEyebrow: 'Ortaklar',
-    foundryTitle: 'Dökümhane ortakları',
+    /* The strip names TARGET programmes, not agreements — the foundry.ts
+       comment is explicit that no partner relationship is claimed; the
+       heading says the same thing the body copy says. */
+    foundryEyebrow: 'Ekosistem',
+    foundryTitle: 'Hedeflenen dökümhane programları',
     foundryBody:
-      'Katalogdaki çekirdeklerin hedeflediği dökümhane programları. Süreç, PDK ve shuttle ayrıntıları her ortağın kendi sayfasında güncel kalır.',
+      'Katalogdaki çekirdeklerin hedeflediği dökümhane programları. Süreç, PDK ve shuttle ayrıntıları her programın kendi sayfasında güncel kalır.',
     /* ---- Independent benchmark strip (third-party). The leaderboard's live
        scores are deliberately never quoted here: they move and this site
        cannot vouch for them; the strip describes the benchmark, nothing more. */
@@ -157,7 +165,7 @@ export const tr = {
     archEyebrow: 'Mimari',
     archTitle: 'Spesifikasyondan teslime',
     archBody:
-      'Sitenin akışı bir hat üzerinde taşınır: spesifikasyonunuz katalogda bir çekirdeğe iner, hesaplayıcılar ve karakterizasyon kaydı her sayıyı durumuyla denetler, teklif ve teslim paketi zincirin sonunda gelir. Kesik bir hat, henüz oturmuş bir ölçümün yokluğudur — boş bırakılır ve nedeni yazılır, tahminle doldurulmaz.',
+      'Sitenin akışı bir hat üzerinde taşınır: spesifikasyonunuz katalogda bir çekirdeğe iner, hesaplayıcılar ve karakterizasyon kaydı her sayıyı durumuyla denetler, teklif ve teslim paketi zincirin sonunda gelir. Kesik bir hat, henüz oturmuş bir ölçümün yokluğudur — nedeni yazılır, tahminle doldurulmaz.',
     archNodes: {
       you: { label: 'Siz', caption: 'Spesifikasyon ve girdiler' },
       catalogue: { label: 'Kataloğun', caption: 'Çekirdekler, durum etiketleriyle' },
@@ -208,7 +216,7 @@ export const tr = {
       },
       gap: {
         title: 'Boşluk tahmin değildir',
-        body: 'Ölçülmemiş değer uydurulmaz; hücre boş bırakılır, nedeni iki dilde yazılır. Sıfır, çizgi ya da boş alan olarak görünmez.',
+        body: 'Ölçülmemiş değer uydurulmaz ve boşluk olarak gösterilmez; hücre, nedenini iki dilde yazar. Sıfır ve çizgi de kullanılmaz.',
       },
       pdk: {
         title: 'PDK doğrulanmadan ad çıkmaz',
@@ -345,7 +353,7 @@ export const tr = {
     getQuote: 'Teklif al',
     quoteOnly: 'Teklif üzerine',
     taxNotice:
-      'Fiyatlara KDV dahil değildir. Yurt dışı teslimlerde uygulanan KDV rejimi, Türkiye’nin AB gümrük birliği ancak KDV üyesi olmaması nedeniyle standart bir tabloyla ifade edilemez.',
+      'Fiyatlara KDV dahil değildir. Türkiye AB Gümrük Birliği’nin bir parçasıdır ancak AB KDV alanına dahil değildir; bu nedenle yurt dışı teslimlerdeki KDV uygulaması standart bir tabloyla gösterilemez.',
     taxNoticeShort: 'KDV dahil değil',
     compareTiers: 'Türleri karşılaştırın',
   },
@@ -366,9 +374,9 @@ export const tr = {
     intro:
       'Bu sitede bir fiyat, tahmin edilen bir sayı değil, yazılmış bir ticari karardır. Bu yüzden hiçbir çekirdek için önceden yazılmış bir fiyat yayımlanmamıştır: fiyat, dökümhane ve PDK revizyonuna ve teslim paketine göre teklif sırasında belirlenir.',
     tableNote:
-      'Çekirdek fiyat tablosu (yazar fiyatlar) henüz doldurulmadı. Bu tablo doldurulana kadar her çekirdek, her kademe ve paket için teklif üzeredir — 0 değil, teklif üzerine.',
+      'Çekirdek fiyat tablosu henüz yayımlanmadı. Bu tablo yayımlanana kadar her çekirdek, her kademe ve paket için teklif üzeredir — 0 değil, teklif üzerine.',
     multiplierNote:
-      'Kademe çarpanları tanımlıdır: değerlendirme ×0,08, üretim ×1, çoklu kullanım ×2,6. Çarpanlar, yazar fiyat girildiği anda uygulanır.',
+      'Kademe çarpanları tanımlıdır: değerlendirme ×0,08, üretim ×1, çoklu kullanım ×2,6. Çarpanlar, fiyat tablosu yayımlandığında tabloya uygulanır.',
     core: 'Çekirdek',
   },
 
@@ -462,6 +470,11 @@ export const tr = {
   contact: {
     title: 'İletişim',
     subtitle: 'Teknik sorular, lisanslama ve teklif talepleri.',
+    /* The /teklif route renders this page with the request type opened on
+       *quote* — the heading and lede change with it (the form below is the
+       still-simple one; the structured quote fields are a pending task). */
+    quoteTitle: 'Teklif isteyin',
+    quoteSubtitle: 'Çekirdeği, teknoloji düğümünü ve teslim paketini yazın; yapılı bir teklifle dönelim.',
     intro:
       'Lisanslama ve teslim talepleri için formu kullanın. E-posta adresi yalnızca yönlendirme amaçlıdır; otomatik yanıt verilmez.',
     requestType: 'Talep türü',
@@ -582,7 +595,9 @@ export const tr = {
     privacy: 'Gizlilik',
     terms: 'Şartlar',
     licenceTerms: 'Lisans şartları',
-    ipNotice: 'Fikri mülkiyet',
+    /** The one-line description under the legal name — was the two-word
+        'Fikri mülkiyet', which read as an internal note, not a description. */
+    tagline: 'Yarı iletken IP çekirdekleri ve EDA otomasyonu',
     contactEmail: 'E-posta',
     madeIn: 'Türkiye’de tasarlandı',
   },

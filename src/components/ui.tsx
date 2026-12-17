@@ -19,10 +19,9 @@
  */
 
 import { forwardRef, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { pick } from '../../shared/i18n.ts'
 import type { T } from '../../shared/types.ts'
-import { useSite } from '../lib/site.tsx'
+import { LocaleLink, useSite } from '../lib/site.tsx'
 
 /* -------------------------------------------------------------------------
  * Typography
@@ -241,9 +240,13 @@ export function ButtonLink({
   className?: string
 }) {
   return (
-    <Link to={to} className={buttonClass(variant, inverted, className)}>
+    // LocaleLink, not Link: an English reader's button must stay on an English
+    // page. The bare router `Link` was the reason every ButtonLink on the
+    // English pages (the five on the home page among them) linked the Turkish
+    // route (checklist item 1.2, 2026-12-17).
+    <LocaleLink to={to} className={buttonClass(variant, inverted, className)}>
       {children}
-    </Link>
+    </LocaleLink>
   )
 }
 

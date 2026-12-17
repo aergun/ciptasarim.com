@@ -12,15 +12,16 @@
  * contract in both languages — so the prefix/strip in `useLocaleSwitch` is
  * exact, not approximate.
  *
- * `<html lang>` and `<title>` are set in `Shell` on every route change, which is
- * the portable fix for the reference's hardcoded `<html lang="en">`: no page
- * ever sets document state itself.
+ * `<html lang>` is set per locale, and `<title>` plus the meta facts are set
+ * per route from the shared table (`shared/page-meta.ts`) — the same mapping
+ * `server/head.ts` reads, so the served HTML and the mounted document agree.
  */
 
 import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { LOCALE_TAGS, type Locale } from '../shared/i18n.ts'
 import { localeBundle } from '../locales/index.ts'
+import { absoluteUrl, alternateUrls, headMeta, pagePath } from '../shared/page-meta.ts'
 import { localeFromPathname, localePrefix, useLocale } from './lib/site.tsx'
 import { Layout } from './components/Layout.tsx'
 import { AuthProvider, useAuth } from './context/AuthContext.tsx'
@@ -112,9 +113,46 @@ export function Shell() {
     document.documentElement.lang = LOCALE_TAGS[locale]
   }, [locale])
 
+  /*
+   * The per-route head, client side. The server rewrites every page's `<head>`
+   * before the shell is served (`server/head.ts`), but `createRoot` does not
+   * touch the head afterwards — until recently this component kept setting
+   * `document.title` to the SITE-DEFAULT title on every route, which overwrote
+   * the server's good head with a generic one in every browser tab, bookmark
+   * and link share. It now applies the shared per-route table
+   * (`shared/page-meta.ts`) — the very same mapping the server reads, so the
+   * served HTML and the mounted document cannot disagree. A navigation between
+   * SPA routes carries no server request, so this effect is the client-only
+   * route change's head update.
+   */
   useEffect(() => {
-    document.title = `${strings.meta.siteName} — ${strings.meta.tagline}`
-  }, [strings])
+    const head = headMeta(pathname)
+    const p = pagePath(pathname)
+    document.title = head.title
+    document.documentElement.lang = LOCALE_TAGS[locale]
+
+    // Meta/OG/Twitter/canonical updates for a client navigated head — the
+    // tags the server rendered for the *previous* route. Elements the shell
+    // did not render (nothing else sets them) are skipped silently.
+    const setContent = (selector: string, value: string) => {
+      const element = document.querySelector(selector)
+      if (element) element.setAttribute('content', value)
+    }
+    setContent('meta[name="description"]', head.description)
+    setContent(`meta[property="og:title"]`, head.title)
+    setContent(`meta[property="og:description"]`, head.description)
+    setContent(`meta[property="og:url"]`, absoluteUrl(pathname))
+    setContent(`meta[name="twitter:title"]`, head.title)
+    setContent(`meta[name="twitter:description"]`, head.description)
+
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', absoluteUrl(pathname))
+    const urls = alternateUrls(p)
+    const trLink = document.querySelector('link[rel="alternate"][hreflang="tr"]')
+    const enLink = document.querySelector('link[rel="alternate"][hreflang="en"]')
+    if (trLink) trLink.setAttribute('href', urls.tr)
+    if (enLink) enLink.setAttribute('href', urls.en)
+  }, [pathname, locale, strings])
 
   return (
     <Layout>
